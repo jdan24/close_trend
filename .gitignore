@@ -6,7 +6,9 @@ backend/.venv/
 
 # Node / Vite
 frontend/node_modules/
-frontend/dist/
+# NOTE: frontend/dist/ is intentionally committed so the app can run with only
+# Python (the FastAPI backend serves the pre-built UI). Rebuild with
+# `npm run build` and commit the result when the frontend changes.
 *.tsbuildinfo
 *.log
 

@@ -35,7 +35,28 @@ The frontend (`:5173`) proxies `/api/*` to the backend (`:8000`).
   API listens on `localhost:8194`.
 - **Python 3.11+** and **Node 18+**.
 
-## Setup
+## Quick start (run with only Python — no Node needed)
+
+The pre-built frontend is committed to `frontend/dist/` and served by the
+backend, so on the machine you actually run on you only need Python + a
+logged-in Bloomberg Terminal:
+
+```powershell
+cd backend
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m pip install blpapi `
+  --index-url https://blpapi.bloomberg.com/repository/releases/python/simple/
+
+.venv\Scripts\python.exe run.py            # open http://127.0.0.1:8000
+```
+
+The UI and the API are served on the same port (`8000`). Use `run.py --mock` to
+run with synthetic data and no Terminal. The Node/Vite setup below is only
+needed if you want to *change* the frontend (then rebuild with `npm run build`
+and commit the updated `frontend/dist/`).
+
+## Setup (development — editing the frontend)
 
 ### Backend
 

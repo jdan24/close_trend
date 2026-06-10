@@ -9,9 +9,11 @@ Provider selection:
 from __future__ import annotations
 
 import os
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from . import bloomberg
 from .cache import TTLCache
@@ -94,3 +96,11 @@ def study(req: StudyRequest) -> StudyResponse:
     except Exception as exc:  # noqa: BLE001
         raise HTTPException(status_code=502, detail=str(exc)) from exc
     return StudyResponse(**data)
+
+
+# Serve the pre-built frontend (frontend/dist) so the app can run with only
+# Python -- no Node / build step on the host. Mounted last so it doesn't
+# shadow the /api routes above; html=True falls back to index.html.
+_DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+if _DIST.is_dir():
+    app.mount("/", StaticFiles(directory=str(_DIST), html=True), name="frontend")
