@@ -8,12 +8,22 @@ Provider selection:
 
 from __future__ import annotations
 
+import mimetypes
 import os
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+
+# On Windows the registry often maps .js/.mjs to "text/plain" (or octet-stream).
+# Browsers then refuse to execute an ES module <script type="module">
+# ("Failed to load module script ... Strict MIME type checking"), leaving a
+# blank page. Force the correct types so static serving works on any machine.
+mimetypes.add_type("text/javascript", ".js")
+mimetypes.add_type("text/javascript", ".mjs")
+mimetypes.add_type("text/css", ".css")
+mimetypes.add_type("image/svg+xml", ".svg")
 
 from . import bloomberg
 from .cache import TTLCache

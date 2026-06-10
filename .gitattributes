@@ -1,0 +1,2 @@
+# Keep built frontend assets byte-for-byte across platforms (no EOL conversion).
+frontend/dist/** -text
