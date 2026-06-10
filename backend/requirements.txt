@@ -1,0 +1,15 @@
+# Core backend dependencies.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+numpy>=1.26
+tzdata>=2024.1  # IANA timezone database (required on Windows for zoneinfo)
+
+# Test dependencies.
+pytest>=8.0
+httpx>=0.27
+
+# Bloomberg Desktop API -- NOT on PyPI. Install separately:
+#   pip install blpapi --index-url \
+#       https://blpapi.bloomberg.com/repository/releases/python/simple/
+# The app runs in --mock mode without it.
